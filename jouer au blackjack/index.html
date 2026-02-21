@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant Blackjack - Stratégie Optimale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎰 Assistant Blackjack</h1>
+            <p class="subtitle">Optimisez vos chances de gagner avec la stratégie de base</p>
+        </header>
+
+        <div class="game-section">
+            <div class="card-counting-section">
+                <h2>📊 Systèmes de Comptage de Cartes</h2>
+                
+                <div class="counting-method-selector">
+                    <label for="countingMethod">Méthode de comptage:</label>
+                    <select id="countingMethod">
+                        <option value="auto" selected>🏆 Auto (Meilleur système)</option>
+                        <option value="hilo">Hi-Lo (Débutant)</option>
+                        <option value="hiopt1">Hi-Opt I (Intermédiaire)</option>
+                        <option value="hiopt2">Hi-Opt II (Avancé)</option>
+                        <option value="omega2">Omega II (Expert)</option>
+                        <option value="zen">Zen Count (Expert)</option>
+                    </select>
+                </div>
+
+                <div class="best-system-indicator" id="bestSystemIndicator">
+                    <span class="indicator-label">Système optimal:</span>
+                    <span class="indicator-value" id="bestSystemName">Hi-Lo</span>
+                </div>
+
+                <div class="counting-controls">
+                    <div class="count-display">
+                        <div class="count-item">
+                            <span class="count-label">Running Count</span>
+                            <span id="runningCount" class="count-value">0</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-label">True Count</span>
+                            <span id="trueCount" class="count-value">0.0</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-label">Avantage</span>
+                            <span id="advantage" class="count-value advantage-positive">0.0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="deck-info">
+                        <label for="decksRemaining">Nombre de paquets restants:</label>
+                        <select id="decksRemaining">
+                            <option value="6">6 paquets</option>
+                            <option value="5">5 paquets</option>
+                            <option value="4">4 paquets</option>
+                            <option value="3">3 paquets</option>
+                            <option value="2">2 paquets</option>
+                            <option value="1">1 paquet</option>
+                            <option value="0.5">0.5 paquet</option>
+                        </select>
+                    </div>
+
+                    <div class="cards-seen-section">
+                        <h3>Cartes vues ce tour:</h3>
+                        <div id="cardTracker"></div>
+                        <button id="resetCount" class="reset-btn">Réinitialiser le Comptage</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h2>Votre Main</h2>
+                <div class="hand-input">
+                    <label>
+                        <input type="radio" name="handType" value="hard" checked>
+                        Main dure (sans As ou As compté comme 1)
+                    </label>
+                    <label>
+                        <input type="radio" name="handType" value="soft">
+                        Main souple (As compté comme 11)
+                    </label>
+                    <label>
+                        <input type="radio" name="handType" value="pair">
+                        Paire
+                    </label>
+                </div>
+
+                <div class="value-input">
+                    <label for="playerValue">Valeur de votre main:</label>
+                    <select id="playerValue"></select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h2>Carte Visible du Croupier</h2>
+                <div class="dealer-cards">
+                    <button class="card-btn" data-value="2">2</button>
+                    <button class="card-btn" data-value="3">3</button>
+                    <button class="card-btn" data-value="4">4</button>
+                    <button class="card-btn" data-value="5">5</button>
+                    <button class="card-btn" data-value="6">6</button>
+                    <button class="card-btn" data-value="7">7</button>
+                    <button class="card-btn" data-value="8">8</button>
+                    <button class="card-btn" data-value="9">9</button>
+                    <button class="card-btn" data-value="10">10</button>
+                    <button class="card-btn" data-value="11">As</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h2>⚡ Informations Avancées</h2>
+                <div class="advanced-options">
+                    <div class="option-row">
+                        <label for="position">Votre position à la table (4 places):</label>
+                        <select id="position">
+                            <option value="1">Place 1 (Première base)</option>
+                            <option value="2">Place 2</option>
+                            <option value="3" selected>Place 3</option>
+                            <option value="4">Place 4 (Troisième base - Ancre)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-row">
+                        <label for="playersAtTable">Nombre de joueurs à la table:</label>
+                        <select id="playersAtTable">
+                            <option value="1" selected>1 joueur (vous seul)</option>
+                            <option value="2">2 joueurs</option>
+                            <option value="3">3 joueurs</option>
+                            <option value="4">4 joueurs (table pleine)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-row">
+                        <label for="penetration">Pénétration du sabot:</label>
+                        <select id="penetration">
+                            <option value="low">Faible (< 50%)</option>
+                            <option value="medium" selected>Moyenne (50-75%)</option>
+                            <option value="high">Élevée (> 75%)</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <label>
+                            <input type="checkbox" id="dealerHitsSoft17">
+                            Le croupier tire sur soft 17
+                        </label>
+                    </div>
+
+                    <div class="option-row">
+                        <label>
+                            <input type="checkbox" id="surrenderAllowed">
+                            Abandon (surrender) autorisé
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="calculateBtn" class="calculate-btn">Calculer la Meilleure Action</button>
+
+            <div id="result" class="result hidden">
+                <div class="action-display">
+                    <h2>Action Recommandée:</h2>
+                    <div id="actionText" class="action-text"></div>
+                </div>
+                <div class="explanation">
+                    <h3>Pourquoi cette action?</h3>
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>📊 Guide des Systèmes de Comptage</h3>
+            <div class="systems-guide">
+                <div class="system-info">
+                    <h4>Hi-Lo (Niveau 1 - Débutant)</h4>
+                    <p>Le plus populaire et facile à apprendre. Efficacité: 97%</p>
+                    <ul>
+                        <li>2-6: +1 | 7-9: 0 | 10-A: -1</li>
+                    </ul>
+                </div>
+                <div class="system-info">
+                    <h4>Hi-Opt I (Niveau 1 - Intermédiaire)</h4>
+                    <p>Plus précis pour les mains fortes. Efficacité: 98%</p>
+                    <ul>
+                        <li>3-6: +1 | 2,7-9: 0 | 10-K: -1 | As: 0</li>
+                    </ul>
+                </div>
+                <div class="system-info">
+                    <h4>Hi-Opt II (Niveau 2 - Avancé)</h4>
+                    <p>Très précis mais plus complexe. Efficacité: 99%</p>
+                    <ul>
+                        <li>2,3,6,7: +1 | 4,5: +2 | 8,9: 0 | 10-K: -2 | As: 0</li>
+                    </ul>
+                </div>
+                <div class="system-info">
+                    <h4>Omega II (Niveau 2 - Expert)</h4>
+                    <p>Un des plus puissants. Efficacité: 99.2%</p>
+                    <ul>
+                        <li>2,3,7: +1 | 4,5,6: +2 | 8,As: 0 | 9: -1 | 10-K: -2</li>
+                    </ul>
+                </div>
+                <div class="system-info">
+                    <h4>Zen Count (Niveau 2 - Expert)</h4>
+                    <p>Équilibré et puissant. Efficacité: 99.1%</p>
+                    <ul>
+                        <li>2,3,7: +1 | 4,5,6: +2 | 8,9: 0 | As: -1 | 10-K: -2</li>
+                    </ul>
+                </div>
+            </div>
+            <p><strong>True Count:</strong> Running Count ÷ Paquets restants. Un True Count positif signifie que le sabot est riche en cartes hautes!</p>
+            <p><strong>Avantage:</strong> Chaque point de True Count vous donne environ +0.5% d'avantage sur le casino. À +3 ou plus, vous avez l'avantage mathématique!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

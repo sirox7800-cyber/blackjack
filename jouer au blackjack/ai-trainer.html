@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Blackjack - Entraînement & Prédiction</title>
+    <link rel="stylesheet" href="ai-style.css">
+</head>
+<body>
+    <!-- Écran de connexion -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>🤖 IA Blackjack</h1>
+            <p class="login-subtitle">Connectez-vous pour entraîner l'IA</p>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur:</label>
+                    <input type="text" id="username" placeholder="Entrez votre nom" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mot de passe:</label>
+                    <input type="password" id="password" placeholder="Entrez votre mot de passe" autocomplete="current-password">
+                </div>
+                
+                <button id="loginBtn" class="login-btn">Se Connecter</button>
+                <button id="registerBtn" class="register-btn">Créer un Compte</button>
+                
+                <p class="login-info">💡 Vos identifiants sont stockés localement et en sécurité</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application principale -->
+    <div id="mainApp" class="container" style="display: none;">
+        <!-- Barre utilisateur -->
+        <div class="user-bar">
+            <div class="user-info">
+                <span class="user-icon">👤</span>
+                <span id="currentUser" class="user-name"></span>
+                <span id="userStats" class="user-stats"></span>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Déconnexion</button>
+        </div>
+
+        <header>
+            <h1>🤖 IA Blackjack</h1>
+            <p class="subtitle">Entraînez l'IA avec vos parties réelles</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Section d'entraînement -->
+            <div class="training-section">
+                <h2>📝 Nouvelle Partie</h2>
+                
+                <div class="cards-section">
+                    <div class="form-group">
+                        <label>Vos cartes:</label>
+                        <div class="card-input">
+                            <select id="playerCard1" class="card-select"></select>
+                            <select id="playerCard2" class="card-select"></select>
+                            <button id="addPlayerCard" class="add-card-btn">+</button>
+                            <button id="clearPlayerCards" class="clear-card-btn">✕</button>
+                        </div>
+                        <div id="additionalPlayerCards"></div>
+                        <div class="hand-total">Total: <span id="playerTotal">0</span></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Carte visible croupier:</label>
+                        <select id="dealerUpCard" class="card-select"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cartes finales croupier:</label>
+                        <div class="card-input">
+                            <select id="dealerCard1" class="card-select"></select>
+                            <select id="dealerCard2" class="card-select"></select>
+                            <button id="addDealerCard" class="add-card-btn">+</button>
+                            <button id="clearDealerCards" class="clear-card-btn">✕</button>
+                        </div>
+                        <div id="additionalDealerCards"></div>
+                        <div class="hand-total">Total: <span id="dealerTotal">0</span></div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <div class="form-group">
+                        <label>Action prise:</label>
+                        <select id="actionTaken" class="styled-select action-select">
+                            <option value="hit">🎯 Tirer</option>
+                            <option value="stand">✋ Rester</option>
+                            <option value="double">💰 Doubler</option>
+                            <option value="split">✂️ Séparer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Résultat:</label>
+                        <select id="outcome" class="styled-select outcome-select">
+                            <option value="win">✅ Victoire</option>
+                            <option value="loss">❌ Défaite</option>
+                            <option value="push">🤝 Égalité</option>
+                            <option value="blackjack">🎰 Blackjack</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="extra-section">
+                    <div class="form-group">
+                        <label>Position:</label>
+                        <select id="tablePosition" class="styled-select position-select">
+                            <option value="1">Place 1</option>
+                            <option value="2">Place 2</option>
+                            <option value="3">Place 3</option>
+                            <option value="4">Place 4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure:</label>
+                        <select id="timeOfDay" class="styled-select time-select">
+                            <option value="morning">🌅 Matin</option>
+                            <option value="afternoon">☀️ Après-midi</option>
+                            <option value="evening">🌆 Soir</option>
+                            <option value="night">🌙 Nuit</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkboxes">
+                        <label><input type="checkbox" id="dealerBusted"> Croupier bust</label>
+                        <label><input type="checkbox" id="playerBusted"> Vous bust</label>
+                    </div>
+                </div>
+
+                <div class="action-buttons-form">
+                    <button id="saveResult" class="save-btn">💾 Enregistrer</button>
+                    <button id="clearForm" class="clear-form-btn">🔄 Réinitialiser</button>
+                </div>
+            </div>
+
+            <!-- Section de statistiques -->
+            <div class="stats-section">
+                <h2>📊 Mes Statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Parties</div>
+                        <div class="stat-value" id="totalGames">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Victoires</div>
+                        <div class="stat-value" id="winRate">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Confiance</div>
+                        <div class="stat-value" id="aiConfidence">0%</div>
+                    </div>
+                </div>
+
+                <div class="patterns-detected">
+                    <h3>🔍 Patterns</h3>
+                    <div id="patternsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section IA Commune -->
+        <div class="common-section">
+            <h2>🌐 IA Commune</h2>
+            <div class="common-content">
+                <div class="common-stats">
+                    <div class="common-stat-item">
+                        <span class="stat-label">Parties</span>
+                        <span id="commonTotalGames" class="stat-value">0</span>
+                    </div>
+                    <div class="common-stat-item">
+                        <span class="stat-label">Joueurs</span>
+                        <span id="commonContributors" class="stat-value">0</span>
+                    </div>
+                    <div class="common-stat-item">
+                        <span class="stat-label">Confiance</span>
+                        <span id="commonConfidence" class="stat-value">0%</span>
+                    </div>
+                </div>
+                <div class="common-actions">
+                    <button id="shareToCommon" class="share-btn">📤 Envoyer Mes Parties</button>
+                    <button id="syncCommon" class="sync-common-btn">🔄 Synchroniser</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section de prédiction -->
+        <div class="prediction-section">
+            <h2>🎯 Prédiction IA</h2>
+            <div class="prediction-input">
+                <div class="pred-cards">
+                    <div class="pred-group">
+                        <label>Vos cartes:</label>
+                        <div class="card-input">
+                            <select id="predPlayerCard1" class="card-select"></select>
+                            <select id="predPlayerCard2" class="card-select"></select>
+                        </div>
+                        <div class="hand-total">Total: <span id="predPlayerTotal">0</span></div>
+                    </div>
+
+                    <div class="pred-group">
+                        <label>Carte croupier:</label>
+                        <select id="predDealerCard" class="card-select"></select>
+                    </div>
+                </div>
+
+                <button id="getPrediction" class="predict-btn">🔮 Prédire</button>
+            </div>
+
+            <div id="predictionResult" class="prediction-result hidden">
+                <div class="prediction-action">
+                    <h3>Recommandation:</h3>
+                    <div id="aiAction" class="ai-action-text"></div>
+                </div>
+                <div class="prediction-details">
+                    <div id="aiReasoning"></div>
+                    <div class="probability-bars">
+                        <div class="prob-item">
+                            <span>Victoire</span>
+                            <div class="prob-bar">
+                                <div id="winProb" class="prob-fill win"></div>
+                            </div>
+                            <span id="winProbText">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span>Défaite</span>
+                            <div class="prob-bar">
+                                <div id="lossProb" class="prob-fill loss"></div>
+                            </div>
+                            <span id="lossProbText">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span>Égalité</span>
+                            <div class="prob-bar">
+                                <div id="pushProb" class="prob-fill push"></div>
+                            </div>
+                            <span id="pushProbText">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historique et Export -->
+        <div class="bottom-section">
+            <div class="history-section">
+                <h2>📜 Historique</h2>
+                <div class="history-controls">
+                    <select id="historyFilter">
+                        <option value="all">Toutes</option>
+                        <option value="win">Victoires</option>
+                        <option value="loss">Défaites</option>
+                        <option value="shared">Partagées</option>
+                        <option value="notshared">Non partagées</option>
+                    </select>
+                    <button id="clearHistory" class="clear-btn">🗑️ Effacer</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+            <div class="export-section">
+                <h2>💾 Données</h2>
+                <button id="exportData" class="export-btn">📤 Exporter</button>
+                <button id="importData" class="import-btn">📥 Importer</button>
+                <input type="file" id="fileInput" style="display: none;" accept=".json">
+            </div>
+        </div>
+
+        <!-- Panel Modérateur (visible uniquement pour Sirox) -->
+        <div id="moderatorPanel" class="moderator-panel" style="display: none;">
+            <h2>🛡️ Panel Modérateur</h2>
+            <div class="mod-stats">
+                <h3>Statistiques Globales</h3>
+                <div id="modStats"></div>
+            </div>
+            <div class="mod-users">
+                <h3>Utilisateurs</h3>
+                <div id="modUsersList"></div>
+            </div>
+            <div class="mod-games">
+                <h3>Toutes les Parties de l'IA Commune</h3>
+                <div class="history-controls">
+                    <select id="modFilter">
+                        <option value="all">Toutes les parties</option>
+                        <option value="win">Victoires</option>
+                        <option value="loss">Défaites</option>
+                    </select>
+                    <input type="text" id="modSearch" placeholder="Rechercher par utilisateur..." class="mod-search">
+                </div>
+                <div id="modGamesList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">
+        💾 Sauvegarde automatique active
+    </div>
+
+    <script src="ai-trainer.js"></script>
+</body>
+</html>

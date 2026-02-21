@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix Modérateur Sirox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        .info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .success {
+            color: #51cf66;
+        }
+        .error {
+            color: #ff6b6b;
+        }
+        pre {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛠️ Fix Compte Modérateur Sirox</h1>
+    
+    <div class="info">
+        <h2>État Actuel</h2>
+        <div id="currentState"></div>
+    </div>
+
+    <button onclick="checkAccount()">🔍 Vérifier le Compte</button>
+    <button onclick="fixAccount()">🔧 Réparer le Compte</button>
+    <button onclick="deleteAccount()">🗑️ Supprimer le Compte</button>
+    <button onclick="clearAll()">⚠️ Tout Effacer</button>
+
+    <div class="info">
+        <h2>Résultat</h2>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkAccount() {
+            const users = JSON.parse(localStorage.getItem('blackjack_users') || '{}');
+            const currentUser = localStorage.getItem('blackjack_current_user');
+            
+            let html = '<h3>Utilisateur Connecté:</h3>';
+            html += `<p>${currentUser || 'Aucun'}</p>`;
+            
+            html += '<h3>Compte Sirox:</h3>';
+            if (users['Sirox']) {
+                html += '<pre>' + JSON.stringify(users['Sirox'], null, 2) + '</pre>';
+                if (users['Sirox'].role === 'moderator') {
+                    html += '<p class="success">✅ Le rôle modérateur est bien défini</p>';
+                } else {
+                    html += '<p class="error">❌ Le rôle modérateur est manquant!</p>';
+                }
+            } else {
+                html += '<p class="error">❌ Le compte Sirox n\'existe pas!</p>';
+            }
+            
+            html += '<h3>Tous les Utilisateurs:</h3>';
+            html += '<pre>' + JSON.stringify(users, null, 2) + '</pre>';
+            
+            document.getElementById('result').innerHTML = html;
+        }
+
+        function fixAccount() {
+            const users = JSON.parse(localStorage.getItem('blackjack_users') || '{}');
+            const modUsername = 'Sirox';
+            const modPassword = 'Neptune55.66';
+            const hashedPassword = btoa(modPassword + modUsername);
+            
+            users[modUsername] = {
+                password: hashedPassword,
+                createdAt: users[modUsername]?.createdAt || new Date().toISOString(),
+                gamesPlayed: users[modUsername]?.gamesPlayed || 0,
+                role: 'moderator'
+            };
+            
+            localStorage.setItem('blackjack_users', JSON.stringify(users));
+            
+            document.getElementById('result').innerHTML = 
+                '<p class="success">✅ Compte Sirox réparé avec succès!</p>' +
+                '<p>Mot de passe: Neptune55.66</p>' +
+                '<p>Rôle: moderator</p>' +
+                '<p><strong>Rechargez maintenant ai-trainer.html et connectez-vous</strong></p>';
+        }
+
+        function deleteAccount() {
+            const users = JSON.parse(localStorage.getItem('blackjack_users') || '{}');
+            delete users['Sirox'];
+            localStorage.setItem('blackjack_users', JSON.stringify(users));
+            
+            document.getElementById('result').innerHTML = 
+                '<p class="success">✅ Compte Sirox supprimé</p>' +
+                '<p>Rechargez ai-trainer.html pour le recréer automatiquement</p>';
+        }
+
+        function clearAll() {
+            if (confirm('⚠️ ATTENTION: Cela va supprimer TOUTES les données (comptes, parties, IA). Continuer?')) {
+                localStorage.clear();
+                document.getElementById('result').innerHTML = 
+                    '<p class="success">✅ Toutes les données ont été effacées</p>' +
+                    '<p>Rechargez ai-trainer.html pour recommencer</p>';
+            }
+        }
+
+        // Afficher l'état au chargement
+        window.onload = function() {
+            const users = JSON.parse(localStorage.getItem('blackjack_users') || '{}');
+            const currentUser = localStorage.getItem('blackjack_current_user');
+            
+            let html = '<p><strong>Utilisateur connecté:</strong> ' + (currentUser || 'Aucun') + '</p>';
+            html += '<p><strong>Nombre d\'utilisateurs:</strong> ' + Object.keys(users).length + '</p>';
+            html += '<p><strong>Compte Sirox existe:</strong> ' + (users['Sirox'] ? '✅ Oui' : '❌ Non') + '</p>';
+            if (users['Sirox']) {
+                html += '<p><strong>Rôle Sirox:</strong> ' + (users['Sirox'].role || 'non défini') + '</p>';
+            }
+            
+            document.getElementById('currentState').innerHTML = html;
+        };
+    </script>
+</body>
+</html>

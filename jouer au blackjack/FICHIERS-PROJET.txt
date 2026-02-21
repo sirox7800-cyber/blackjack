@@ -1,0 +1,54 @@
+📦 LISTE COMPLÈTE DES FICHIERS DU PROJET
+==========================================
+
+🌐 PAGES WEB (À déployer)
+--------------------------
+✅ home.html           - Page d'accueil avec navigation
+✅ index.html          - Assistant de jeu en temps réel
+✅ ai-trainer.html     - Entraînement de l'IA
+
+🎨 FICHIERS CSS (À déployer)
+-----------------------------
+✅ style.css           - Styles pour index.html
+✅ ai-style.css        - Styles pour ai-trainer.html
+
+⚙️ FICHIERS JAVASCRIPT (À déployer)
+------------------------------------
+✅ script.js           - Logique pour index.html (comptage, stratégie)
+✅ ai-trainer.js       - Logique pour ai-trainer.html (IA, apprentissage)
+
+📚 DOCUMENTATION
+----------------
+✅ README.md           - Guide complet de déploiement
+✅ DEPLOY-RAPIDE.md    - Guide ultra-rapide (5 minutes)
+✅ SYNC-GUIDE.md       - Guide de synchronisation avancée (Firebase)
+✅ FICHIERS-PROJET.txt - Ce fichier (liste des fichiers)
+
+🚀 POUR DÉPLOYER
+----------------
+Uploadez ces 6 fichiers sur GitHub Pages / Netlify / Vercel:
+1. home.html
+2. index.html
+3. ai-trainer.html
+4. style.css
+5. ai-style.css
+6. script.js
+7. ai-trainer.js
+
+📖 POUR COMPRENDRE
+------------------
+Lisez dans cet ordre:
+1. DEPLOY-RAPIDE.md  (pour mettre en ligne rapidement)
+2. README.md         (pour comprendre le système complet)
+3. SYNC-GUIDE.md     (optionnel, pour la sync automatique)
+
+🎯 URLS FINALES
+---------------
+Après déploiement sur GitHub Pages:
+- Accueil:     https://VOTRE-USERNAME.github.io/blackjack-assistant/home.html
+- Jeu:         https://VOTRE-USERNAME.github.io/blackjack-assistant/index.html
+- Entraînement: https://VOTRE-USERNAME.github.io/blackjack-assistant/ai-trainer.html
+
+💡 CONSEIL
+----------
+Commencez par DEPLOY-RAPIDE.md pour être en ligne en 5 minutes!
